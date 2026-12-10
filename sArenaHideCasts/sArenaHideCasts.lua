@@ -1,9 +1,7 @@
-local sahFrame = CreateFrame("Frame")
+-- TODO: Keeping a bunch of garbage here, even though it got meticilously removed by Blizzard in 12.1.5 and 12.1.7
+-- Hoping there is going to be a workaround for it in 12.2 ? Otherwise, will completely remove
 
-local function getSpecForUnitToken(unitToken)
-	local unitId = string.sub(unitToken, -1, -1)
-	return GetArenaOpponentSpec(unitId)
-end
+local sahFrame = CreateFrame("Frame")
 
 -- Check for "whitelisted" AOE spell specs - MAGE, WARLOCK and PALADIN to catch Ring of Frost, Frost Wall, Shadowfury and Searing Glare
 -- Not possible as of 12.1.5
@@ -46,7 +44,7 @@ local function isCastedSpellTargetingPlayerAndOrCC(castBar, hideNonCCSpells)
 	
 	-- Only do the spec call if its actually necessary to save resources
 	if hideNonCCSpells then
-		return targetsPlayer, C_Spell.IsSpellCrowdControl(castBar.spellID)
+		return targetsPlayer, true
 	end
 	
 	-- If we don't need to calculate the CC spell boolean due to config, just returns false
